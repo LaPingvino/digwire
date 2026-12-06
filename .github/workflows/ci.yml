@@ -82,6 +82,17 @@ jobs:
             Start-Sleep -Seconds 2
           }
           Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 2
+          # Digwire itself, as a user starts it: its own window, launched with
+          # exactly the arguments it gives the browser (--app-id included)
+          Write-Output "== app window, as Digwire opens it"
+          $app = Start-Process -FilePath .\digwire.exe -ArgumentList "--port","9092","--dir","$env:RUNNER_TEMP\dl2" -PassThru `
+            -RedirectStandardError digwire-app.err -RedirectStandardOutput digwire-app.out
+          ./.github/scripts/uia-read.ps1 -Title "Digwire" -ExpectName "Show all transfers" -Out "uia-digwire.txt"
+          if ($LASTEXITCODE -ne 0) { $failed = $true }
+          Get-CimInstance Win32_Process -Filter "Name = 'msedge.exe'" | Select-Object -First 1 -ExpandProperty CommandLine | ForEach-Object { Write-Output "edge: $_" }
+          Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force
+          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
           if ($failed) { exit 1 }
           exit 0
 
@@ -92,6 +103,6 @@ jobs:
           name: uia-trees
           path: |
             uia-*.txt
-            digwire.err
-            digwire.out
+            digwire*.err
+            digwire*.out
 
