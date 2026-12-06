@@ -86,3 +86,4 @@ if ($emojiOnly.Count -gt 0) {
     Write-Output "text that is only emoji ($($emojiOnly.Count)): $($emojiOnly -join ' ')"
     exit 1
 }
+exit 0

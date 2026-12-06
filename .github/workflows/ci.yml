@@ -83,6 +83,7 @@ jobs:
           }
           Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue
           if ($failed) { exit 1 }
+          exit 0
 
       - name: The trees read
         if: always()
