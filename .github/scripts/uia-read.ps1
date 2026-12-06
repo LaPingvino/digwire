@@ -21,7 +21,10 @@ $TW = [System.Windows.Automation.TreeWalker]::RawViewWalker
 function FindWindow {
     foreach ($w in $AE::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children,
             [System.Windows.Automation.Condition]::TrueCondition)) {
-        if ($w.Current.Name -like "*$Title*") { return $w }
+        # the browser's window of that title (not a console window whose
+        # title names digwire.exe)
+        $proc = Get-Process -Id $w.Current.ProcessId -ErrorAction SilentlyContinue
+        if ($w.Current.Name -eq $Title -and $proc -and $proc.ProcessName -in @("msedge", "chrome", "brave")) { return $w }
     }
     return $null
 }
@@ -64,6 +67,9 @@ if (-not $window) {
 $lines | Set-Content -Path $Out -Encoding utf8
 $lines | Select-Object -First 80 | ForEach-Object { Write-Output $_ }
 Write-Output "elements: $($stats.elements), named: $($stats.named)"
+# what has the keyboard focus: what a screen reader reads first
+$f = $AE::FocusedElement
+if ($f) { Write-Output "focus: $($f.Current.ControlType.ProgrammaticName) '$($f.Current.Name)' in process $($f.Current.ProcessId)" }
 if (-not $stats.found) {
     Write-Output "no control named '$ExpectName': a screen reader finds nothing of the interface"
     exit 1
