@@ -2,7 +2,6 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
   pull_request:
     branches: [ main ]
 
@@ -41,3 +40,57 @@ jobs:
           CGO_ENABLED: 1
         run: |
           go build -o /dev/null ./cmd/digwire
+
+  screen-reader-windows:
+    name: Screen reader (Windows UI Automation)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+          cache: true
+
+      - name: Build
+        env:
+          CGO_ENABLED: "0"
+        run: go build -o digwire.exe ./cmd/digwire
+
+      # The interface as Edge shows it in an app window with a profile of
+      # its own, without and with --force-renderer-accessibility: what a
+      # screen reader finds in each (the first only reported).
+      - name: Read the app window as a screen reader does
+        shell: pwsh
+        run: |
+          $env:XDG_CONFIG_HOME = "$env:RUNNER_TEMP\cfg"
+          $srv = Start-Process -FilePath .\digwire.exe -ArgumentList "--headless","--port","9091","--dir","$env:RUNNER_TEMP\dl" -PassThru `
+            -RedirectStandardError digwire.err -RedirectStandardOutput digwire.out
+          $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
+          if (-not (Test-Path $edge)) { $edge = "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe" }
+          $failed = $false
+          foreach ($case in @(@{ name = "plain"; flags = @() }, @{ name = "forced"; flags = @("--force-renderer-accessibility") })) {
+            $prof = "$env:RUNNER_TEMP\edge-$($case.name)"
+            $argv = @("--app=http://127.0.0.1:9091", "--user-data-dir=$prof", "--window-size=980,720", "--no-first-run") + $case.flags
+            $e = Start-Process -FilePath $edge -ArgumentList $argv -PassThru
+            Write-Output "== app window, $($case.name)"
+            ./.github/scripts/uia-read.ps1 -Title "Digwire" -ExpectName "Show all transfers" -Out "uia-$($case.name).txt"
+            if ($LASTEXITCODE -ne 0 -and $case.name -eq "forced") { $failed = $true }
+            Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force
+            Start-Sleep -Seconds 2
+          }
+          Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue
+          if ($failed) { exit 1 }
+
+      - name: The trees read
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uia-trees
+          path: |
+            uia-*.txt
+            digwire.err
+            digwire.out
+

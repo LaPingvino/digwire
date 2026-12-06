@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -58,6 +57,24 @@ func getWindowsBrowserCandidates() []string {
 	return list
 }
 
+// appWindowArgs are a Chromium-family browser's arguments for Digwire's
+// own app window: the interface as an app (no tabs, no address bar), in
+// Digwire's own profile, at a size, and extra arguments after.
+//
+// --force-renderer-accessibility: the browser builds the page's
+// accessibility tree from the start, as it otherwise does only once it
+// notices a screen reader. In an app window with a profile of its own that
+// notice may never come, and NVDA, JAWS and Narrator then find nothing in
+// the window at all.
+func appWindowArgs(url, userDataDir, size string, extra ...string) []string {
+	return append([]string{
+		"--app=" + url,
+		"--user-data-dir=" + userDataDir,
+		"--window-size=" + size,
+		"--force-renderer-accessibility",
+	}, extra...)
+}
+
 // launchNativeWindow opens the URL in a dedicated standalone app window or browser.
 // Returns the running process command and whether it is a dedicated standalone app window
 // (where closing the window should terminate the application daemon).
@@ -111,13 +128,7 @@ func launchNativeWindow(url string, noGTK bool, preferBrowser bool) (*exec.Cmd, 
 	if runtime.GOOS == "windows" {
 		candidates := getWindowsBrowserCandidates()
 		for _, exePath := range candidates {
-			cmd := exec.Command(
-				exePath,
-				fmt.Sprintf("--app=%s", url),
-				fmt.Sprintf("--user-data-dir=%s", userDataDir),
-				"--window-size=980,720",
-				"--app-id=digwire",
-			)
+			cmd := exec.Command(exePath, appWindowArgs(url, userDataDir, "980,720", "--app-id=digwire")...)
 			if err := cmd.Start(); err == nil {
 				return cmd, true
 			}
@@ -142,21 +153,21 @@ func launchNativeWindow(url string, noGTK bool, preferBrowser bool) (*exec.Cmd, 
 	switch runtime.GOOS {
 	case "linux":
 		candidates = [][]string{
-			{"google-chrome-stable", fmt.Sprintf("--app=%s", url), fmt.Sprintf("--user-data-dir=%s", userDataDir), "--window-size=980,720", "--class=digwire", "--name=digwire", "--app-id=digwire"},
-			{"google-chrome", fmt.Sprintf("--app=%s", url), fmt.Sprintf("--user-data-dir=%s", userDataDir), "--window-size=980,720", "--class=digwire", "--name=digwire", "--app-id=digwire"},
-			{"chromium", fmt.Sprintf("--app=%s", url), fmt.Sprintf("--user-data-dir=%s", userDataDir), "--window-size=980,720", "--class=digwire", "--name=digwire", "--app-id=digwire"},
-			{"chromium-browser", fmt.Sprintf("--app=%s", url), fmt.Sprintf("--user-data-dir=%s", userDataDir), "--window-size=980,720", "--class=digwire", "--name=digwire", "--app-id=digwire"},
-			{"brave-browser", fmt.Sprintf("--app=%s", url), fmt.Sprintf("--user-data-dir=%s", userDataDir), "--window-size=980,720", "--class=digwire", "--name=digwire", "--app-id=digwire"},
-			{"microsoft-edge", fmt.Sprintf("--app=%s", url), fmt.Sprintf("--user-data-dir=%s", userDataDir), "--window-size=980,720"},
+			append([]string{"google-chrome-stable"}, appWindowArgs(url, userDataDir, "980,720", "--class=digwire", "--name=digwire", "--app-id=digwire")...),
+			append([]string{"google-chrome"}, appWindowArgs(url, userDataDir, "980,720", "--class=digwire", "--name=digwire", "--app-id=digwire")...),
+			append([]string{"chromium"}, appWindowArgs(url, userDataDir, "980,720", "--class=digwire", "--name=digwire", "--app-id=digwire")...),
+			append([]string{"chromium-browser"}, appWindowArgs(url, userDataDir, "980,720", "--class=digwire", "--name=digwire", "--app-id=digwire")...),
+			append([]string{"brave-browser"}, appWindowArgs(url, userDataDir, "980,720", "--class=digwire", "--name=digwire", "--app-id=digwire")...),
+			append([]string{"microsoft-edge"}, appWindowArgs(url, userDataDir, "980,720")...),
 			{"firefox", "--new-window", url},
 			{"xdg-open", url},
 		}
 		isAppList = []bool{true, true, true, true, true, true, false, false}
 	case "darwin":
 		candidates = [][]string{
-			{"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", fmt.Sprintf("--app=%s", url), fmt.Sprintf("--user-data-dir=%s", userDataDir), "--window-size=960,720"},
-			{"/Applications/Brave Browser.app/Contents/MacOS/Brave Browser", fmt.Sprintf("--app=%s", url), fmt.Sprintf("--user-data-dir=%s", userDataDir), "--window-size=960,720"},
-			{"/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge", fmt.Sprintf("--app=%s", url), fmt.Sprintf("--user-data-dir=%s", userDataDir), "--window-size=960,720"},
+			append([]string{"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"}, appWindowArgs(url, userDataDir, "960,720")...),
+			append([]string{"/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"}, appWindowArgs(url, userDataDir, "960,720")...),
+			append([]string{"/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"}, appWindowArgs(url, userDataDir, "960,720")...),
 			{"open", url},
 		}
 		isAppList = []bool{true, true, true, false}
