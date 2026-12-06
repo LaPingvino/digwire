@@ -62,7 +62,19 @@ function restoreFocusAndClose(modalId) {
 }
 
 // Colorful Native Emojis (Rendered crisply via embedded Noto Color Emoji font)
-const ICONS = {
+// hideIcons makes each icon a span screen readers skip: the emoji is
+// decoration beside a word or inside a button that has a label, and
+// braille displays garble or drop emoji (a blind tester with JAWS and a
+// braille display got the buttons but none of the text around them).
+function hideIcons(icons) {
+  const out = {};
+  for (const [k, v] of Object.entries(icons)) {
+    out[k] = `<span class="emoji-face" aria-hidden="true">${v}</span>`;
+  }
+  return out;
+}
+
+const ICONS = hideIcons({
   magnet: '🧲',
   info: 'ℹ️',
   play: '▶️',
@@ -101,7 +113,7 @@ const ICONS = {
   fileArchive: '📦',
   fileImage: '🖼️',
   fileCode: '💻'
-};
+});
 
 function getQualifierBadge(q) {
   if (!q) return '';
@@ -118,7 +130,7 @@ function getQualifierBadge(q) {
   }
   const title = escapeHtml(q.description + (q.easter_egg ? '\n\n' + q.easter_egg : ''));
   return `<span class="torrent-badge badge-qualifier badge-qualifier-${q.class}" title="${title}">
-    <span class="badge-icon" style="margin-right: 3px;">${emoji}</span><span>${escapeHtml(q.label || q.badge)}</span>
+    <span class="badge-icon" aria-hidden="true" style="margin-right: 3px;">${emoji}</span><span>${escapeHtml(q.label || q.badge)}</span>
   </span>`;
 }
 
@@ -126,7 +138,7 @@ function getPlatformBadge(p) {
   if (!p) return '';
   p = p.toLowerCase();
   if (p === 'folder') {
-    return `<span class="torrent-badge badge-platform badge-folder" style="background: rgba(53, 132, 228, 0.2); color: #3584e4; border: 1px solid rgba(53, 132, 228, 0.4);" title="Unified Folder-in-Folder Swarm">📁 Folder Swarm</span>`;
+    return `<span class="torrent-badge badge-platform badge-folder" style="background: rgba(53, 132, 228, 0.2); color: #3584e4; border: 1px solid rgba(53, 132, 228, 0.4);" title="Unified Folder-in-Folder Swarm"><span class="emoji-face" aria-hidden="true">📁</span> Folder Swarm</span>`;
   }
   return `<span class="torrent-badge badge-platform badge-${p}">${escapeHtml(p)}</span>`;
 }
@@ -141,7 +153,7 @@ function getProtocolBadge(t) {
     badges = `<span class="badge-protocol badge-v2" title="BitTorrent v2 Swarm (BEP 52 Merkle Trees)">v2</span>`;
   }
   if (t.soulseek_shared_count && t.soulseek_shared_count > 0) {
-    const slsk = `<span class="badge-protocol badge-soulseek" title="Actively shared on Soulseek network (${t.soulseek_shared_count} audio file${t.soulseek_shared_count !== 1 ? 's' : ''} indexed for Soulseek P2P)">🎵 Soulseek (${t.soulseek_shared_count})</span>`;
+    const slsk = `<span class="badge-protocol badge-soulseek" title="Actively shared on Soulseek network (${t.soulseek_shared_count} audio file${t.soulseek_shared_count !== 1 ? 's' : ''} indexed for Soulseek P2P)"><span class="emoji-face" aria-hidden="true">🎵</span> Soulseek (${t.soulseek_shared_count})</span>`;
     badges = badges ? `${badges} ${slsk}` : slsk;
   }
   return badges;
@@ -154,7 +166,7 @@ const upgradingToV2 = new Set();
 function getBEP52UpgradeBadgeHtml(t) {
   if (!t) return '';
   if (upgradingToV2.has(t.info_hash)) {
-    return `<button class="btn" style="padding: 2px 7px; font-size: 10.5px; border-radius: 9999px; font-weight: 500;" disabled title="Hashing every file with SHA-256 to build the v2 swarm. This takes a while for large torrents.">⏳ Hashing for v2...</button>`;
+    return `<button class="btn" style="padding: 2px 7px; font-size: 10.5px; border-radius: 9999px; font-weight: 500;" disabled title="Hashing every file with SHA-256 to build the v2 swarm. This takes a while for large torrents."><span class="emoji-face" aria-hidden="true">⏳</span> Hashing for v2...</button>`;
   }
   const proto = (t.protocol_version || (t.is_hybrid ? 'hybrid' : (t.info_hash_v2 ? 'v2' : 'v1'))).toLowerCase();
   const isCompletedV1 = proto === 'v1' && 
@@ -163,7 +175,7 @@ function getBEP52UpgradeBadgeHtml(t) {
 
   if (!isCompletedV1) return '';
 
-  return `<button class="btn btn-primary" style="padding: 2px 7px; font-size: 10.5px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 3px; background: linear-gradient(135deg, #1c71d8, #9141ac); font-weight: 500; cursor: pointer; border: none; box-shadow: 0 1px 3px rgba(0,0,0,0.2);" title="Upgrade completed v1 download to BitTorrent v2 (BEP 52) Hybrid Seeding" onclick="event.stopPropagation(); upgradeToBEP52('${t.info_hash}', this)">⚡ Upgrade v2</button>`;
+  return `<button class="btn btn-primary" style="padding: 2px 7px; font-size: 10.5px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 3px; background: linear-gradient(135deg, #1c71d8, #9141ac); font-weight: 500; cursor: pointer; border: none; box-shadow: 0 1px 3px rgba(0,0,0,0.2);" title="Upgrade completed v1 download to BitTorrent v2 (BEP 52) Hybrid Seeding" onclick="event.stopPropagation(); upgradeToBEP52('${t.info_hash}', this)"><span class="emoji-face" aria-hidden="true">⚡</span> Upgrade v2</button>`;
 }
 
 // Plain BitTorrent v1 downloads (not web, media or folder tasks) can look for another swarm
@@ -180,7 +192,7 @@ function torrentProtocol(t) {
 
 function getAltSwarmBadgeHtml(t) {
   if (!canSearchAlternateSwarms(t) || torrentProtocol(t) !== 'v1' || t.suggested_swarm || t.progress >= 100 || t.state === 'seeding' || t.state === 'completed' || t.state === 'metadata') return '';
-  return `<button class="btn" style="padding: 2px 7px; font-size: 10.5px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer;" title="Look for a hybrid / v2 (or other) swarm with the same files to help finish this download" onclick="event.stopPropagation(); openAlternateSwarmSearch('${t.info_hash}')">🔎 Other swarms</button>`;
+  return `<button class="btn" style="padding: 2px 7px; font-size: 10.5px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer;" title="Look for a hybrid / v2 (or other) swarm with the same files to help finish this download" onclick="event.stopPropagation(); openAlternateSwarmSearch('${t.info_hash}')"><span class="emoji-face" aria-hidden="true">🔎</span> Other swarms</button>`;
 }
 
 async function openAlternateSwarmSearch(hash) {
@@ -241,7 +253,7 @@ function getAltSwarmSectionHtml(d) {
     body = st.swarms.map(sw => {
       const seeds = sw.seeders >= 0 ? `${sw.seeders} seeds` : '? seeds';
       const action = sw.attached
-        ? `<span style="font-size: 11px; color: var(--adw-success); font-weight: 600;">✓ Attached</span>`
+        ? `<span style="font-size: 11px; color: var(--adw-success); font-weight: 600;"><span class="emoji-face" aria-hidden="true">✓</span> Attached</span>`
         : `<button class="btn btn-primary" style="padding: 3px 10px; font-size: 11px; white-space: nowrap;" onclick="attachAlternateSwarm('${d.info_hash}', '${sw.info_hash}', this)">Attach</button>`;
       return `
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--adw-border);">
@@ -262,7 +274,7 @@ function getAltSwarmSectionHtml(d) {
     <div class="swarm-suggestion-banner" style="grid-column: 1 / -1; margin-bottom: 8px; display: block;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
         <div>
-          🔎 <strong>Other swarms with these files</strong>
+          <span class="emoji-face" aria-hidden="true">🔎</span> <strong>Other swarms with these files</strong>
           <div style="font-size: 11.5px; color: var(--adw-dim-label); margin-top: 2px;">
             Find hybrid / v2 (or other) releases, including single folders published on their own, whose hashes prove identical content. Verified matches are remembered, so adding one later is instant.
           </div>
@@ -597,13 +609,13 @@ function getTorrentMetaString(t) {
 
     let folderMeta = '';
     if (t.total_bytes > 0 && t.completed_bytes > 0) {
-      folderMeta = `📁 ${countStr} • ${formatBytes(t.completed_bytes)} of ${formatBytes(t.total_bytes)} (${t.progress.toFixed(1)}%)`;
+      folderMeta = `<span class="emoji-face" aria-hidden="true">📁</span> ${countStr} • ${formatBytes(t.completed_bytes)} of ${formatBytes(t.total_bytes)} (${t.progress.toFixed(1)}%)`;
     } else if (t.completed_bytes > 0) {
-      folderMeta = `📁 ${countStr} • ${formatBytes(t.completed_bytes)} (${t.progress.toFixed(1)}%)`;
+      folderMeta = `<span class="emoji-face" aria-hidden="true">📁</span> ${countStr} • ${formatBytes(t.completed_bytes)} (${t.progress.toFixed(1)}%)`;
     } else if (t.total_bytes > 0) {
-      folderMeta = `📁 ${countStr} • ${formatBytes(t.total_bytes)}`;
+      folderMeta = `<span class="emoji-face" aria-hidden="true">📁</span> ${countStr} • ${formatBytes(t.total_bytes)}`;
     } else {
-      folderMeta = `📁 ${countStr}`;
+      folderMeta = `<span class="emoji-face" aria-hidden="true">📁</span> ${countStr}`;
     }
 
     const isOffline = t.state === 'peer_offline' || (t.status_message && (t.status_message.toLowerCase().includes('offline') || t.status_message.toLowerCase().includes('unreachable')));
@@ -612,7 +624,7 @@ function getTorrentMetaString(t) {
     } else if (t.state === 'completed' || t.state === 'seeding' || (t.progress >= 100 && t.state !== 'failed' && t.state !== 'peer_offline')) {
       folderMeta += ` • <span style="color: #57e389; font-weight: 500;">Complete • Seeding swarm</span>`;
     } else if (isOffline) {
-      folderMeta += ` • <span style="background: rgba(246, 211, 45, 0.2); color: #f6d32d; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px;" title="${escapeHtml(t.status_message || 'Peer is offline')}">💤 Peer Offline</span>`;
+      folderMeta += ` • <span style="background: rgba(246, 211, 45, 0.2); color: #f6d32d; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px;" title="${escapeHtml(t.status_message || 'Peer is offline')}"><span class="emoji-face" aria-hidden="true">💤</span> Peer Offline</span>`;
       if (t.active_file) {
         folderMeta += ` • <span style="color: var(--adw-dim-label);" title="Current file waiting: ${escapeHtml(t.active_file)}">Paused on: ${escapeHtml(t.active_file)}</span>`;
       } else {
@@ -621,7 +633,7 @@ function getTorrentMetaString(t) {
     } else if (isPaused) {
       folderMeta += ` • <span style="color: var(--adw-dim-label);">Paused</span>`;
     } else if (t.state === 'failed') {
-      folderMeta += ` • <span style="color: #ed333b; font-weight: 500;" title="${escapeHtml(t.status_message || 'Download failed')}">⚠️ ${escapeHtml(t.status_message || 'Download failed')}</span>`;
+      folderMeta += ` • <span style="color: #ed333b; font-weight: 500;" title="${escapeHtml(t.status_message || 'Download failed')}"><span class="emoji-face" aria-hidden="true">⚠️</span> ${escapeHtml(t.status_message || 'Download failed')}</span>`;
     } else {
       if (t.download_rate > 0) {
         folderMeta += ` • ${ICONS.arrowDown}${formatSpeed(t.download_rate)}`;
@@ -629,9 +641,9 @@ function getTorrentMetaString(t) {
         if (eta) folderMeta += ` • ETA: ${eta}`;
       }
       if (t.status_message) {
-        folderMeta += ` • <span style="color: #62a0ea; font-weight: 500;" title="Active status">⏳ ${escapeHtml(t.status_message)}</span>`;
+        folderMeta += ` • <span style="color: #62a0ea; font-weight: 500;" title="Active status"><span class="emoji-face" aria-hidden="true">⏳</span> ${escapeHtml(t.status_message)}</span>`;
       } else if (t.active_file) {
-        folderMeta += ` • <span style="color: #62a0ea; font-weight: 500;" title="Currently downloading">⏳ ${escapeHtml(t.active_file)}</span>`;
+        folderMeta += ` • <span style="color: #62a0ea; font-weight: 500;" title="Currently downloading"><span class="emoji-face" aria-hidden="true">⏳</span> ${escapeHtml(t.active_file)}</span>`;
       } else {
         folderMeta += ` • <span style="color: var(--adw-dim-label);">Downloading files...</span>`;
       }
@@ -661,10 +673,10 @@ function getTorrentMetaString(t) {
   } else if (isMeta) {
     metaString = 'Downloading metadata from peers...';
   } else if (t.state === 'failed' && t.status_message) {
-    metaString += ` • <span style="color: #ed333b; font-weight: 500;" title="${escapeHtml(t.status_message)}">⚠️ ${escapeHtml(t.status_message)}</span>`;
+    metaString += ` • <span style="color: #ed333b; font-weight: 500;" title="${escapeHtml(t.status_message)}"><span class="emoji-face" aria-hidden="true">⚠️</span> ${escapeHtml(t.status_message)}</span>`;
   } else {
     if (t.status_message && t.status_message.startsWith('Uses ')) {
-      metaString += ` • <span style="color: var(--adw-dim-label);" title="${escapeHtml(t.status_message)}">🔗 ${escapeHtml(t.status_message)}</span>`;
+      metaString += ` • <span style="color: var(--adw-dim-label);" title="${escapeHtml(t.status_message)}"><span class="emoji-face" aria-hidden="true">🔗</span> ${escapeHtml(t.status_message)}</span>`;
     }
     if (isVerifying) {
       const vProg = (t.verify_progress !== undefined && t.verify_progress > 0) ? ` (${t.verify_progress.toFixed(0)}% checked)` : '';
@@ -725,7 +737,7 @@ function getCardActionsHtml(t) {
       `<button class="btn btn-icon" title="Verify Local Data (Recheck)" aria-label="Verify local data for ${escapeHtml(t.name)}" onclick="verifyTorrent('${t.info_hash}', this)">${ICONS.verify}</button>` : ''
     }
     ${isCompletedV1 ?
-      `<button class="btn btn-icon" style="color: #c061cb;" title="Upgrade to BEP 52 Hybrid Seeding" aria-label="Upgrade ${escapeHtml(t.name)} to BitTorrent v2 Hybrid" onclick="event.stopPropagation(); upgradeToBEP52('${t.info_hash}', this)">⚡</button>` : ''
+      `<button class="btn btn-icon" style="color: #c061cb;" title="Upgrade to BEP 52 Hybrid Seeding" aria-label="Upgrade ${escapeHtml(t.name)} to BitTorrent v2 Hybrid" onclick="event.stopPropagation(); upgradeToBEP52('${t.info_hash}', this)"><span class="emoji-face" aria-hidden="true">⚡</span></button>` : ''
     }
     <button class="btn btn-icon" title="Copy Magnet / URL" aria-label="Copy Magnet link for ${escapeHtml(t.name)}" onclick="copyToClipboard('${escapeJs(t.magnet_uri || '')}', this)">${ICONS.magnet}</button>
     <button class="btn btn-icon" title="Inspect Details & Peers" aria-label="Inspect details and peers for ${escapeHtml(t.name)}" onclick="openDetailsModal('${t.info_hash}')">${ICONS.info}</button>
@@ -1378,13 +1390,13 @@ function switchDetailTab(tab) {
     const bep52UpgradeBanner = isCompletedV1 ? `
       <div class="swarm-suggestion-banner" style="grid-column: 1 / -1; margin-bottom: 8px; background: linear-gradient(135deg, rgba(53, 132, 228, 0.15), rgba(154, 71, 237, 0.15)); border: 1px solid rgba(154, 71, 237, 0.4);">
         <div>
-          ⚡ <strong>Upgrade to BitTorrent v2 (BEP 52) Hybrid Seeding!</strong>
+          <span class="emoji-face" aria-hidden="true">⚡</span> <strong>Upgrade to BitTorrent v2 (BEP 52) Hybrid Seeding!</strong>
           <div style="font-size: 11.5px; color: var(--adw-dim-label); margin-top: 2px;">
             Generate SHA-256 Merkle trees from your local files and seed to both v1 and modern v2 swarms simultaneously without re-downloading.
           </div>
         </div>
         <button class="btn btn-primary" style="padding: 4px 12px; font-size: 11.5px; white-space: nowrap;" id="btn-upgrade-bep52" onclick="upgradeToBEP52('${currentDetailData.info_hash}')">
-          🚀 Start v2 Hybrid Seeding
+          <span class="emoji-face" aria-hidden="true">🚀</span> Start v2 Hybrid Seeding
         </button>
       </div>
     ` : '';
@@ -1401,13 +1413,13 @@ function switchDetailTab(tab) {
         </div>
         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
           <button class="btn" style="padding: 3px 10px; font-size: 11px;" title="Copy Hybrid magnet with both v1 and v2 hashes" onclick="copyCurrentMagnet('full')">
-            🧲 Copy Hybrid
+            <span class="emoji-face" aria-hidden="true">🧲</span> Copy Hybrid
           </button>
           <button class="btn" style="padding: 3px 10px; font-size: 11px;" title="Copy v1-only magnet for legacy client compatibility" onclick="copyCurrentMagnet('v1')">
-            📋 Copy v1 (Legacy)
+            <span class="emoji-face" aria-hidden="true">📋</span> Copy v1 (Legacy)
           </button>
           <button class="btn" style="padding: 3px 10px; font-size: 11px;" title="Copy pure BEP 52 v2 SHA-256 multihash magnet" onclick="copyCurrentMagnet('v2')">
-            ⚡ Copy v2 (BEP 52)
+            <span class="emoji-face" aria-hidden="true">⚡</span> Copy v2 (BEP 52)
           </button>
         </div>
       </div>
@@ -1517,7 +1529,7 @@ function switchDetailTab(tab) {
         ${currentDetailData.soulseek_shared_count && currentDetailData.soulseek_shared_count > 0 ? `
           <span class="detail-label">Soulseek Network:</span>
           <div class="detail-val" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <span class="badge-protocol badge-soulseek" style="font-size: 11px; padding: 3px 8px;">🎵 Soulseek Shared</span>
+            <span class="badge-protocol badge-soulseek" style="font-size: 11px; padding: 3px 8px;"><span class="emoji-face" aria-hidden="true">🎵</span> Soulseek Shared</span>
             <span style="font-size: 12px; color: #c061cb; font-weight: 500;">${currentDetailData.soulseek_shared_count} audio file${currentDetailData.soulseek_shared_count !== 1 ? 's' : ''} actively shared & indexed for Soulseek P2P</span>
           </div>
         ` : ''}
@@ -1612,7 +1624,7 @@ function switchDetailTab(tab) {
         let progressCell = `${(f.progress || 0).toFixed(0)}%`;
         const isFileOffline = f.state === 'peer_offline' || (f.status && f.status.toLowerCase().includes('offline')) || (f.error && f.error.toLowerCase().includes('offline'));
         if (isFileOffline) {
-          progressCell = `<span style="color: #f6d32d; font-weight: 500; font-size: 11px;" title="${escapeHtml(f.error || f.status || 'Peer offline')}">💤 ${escapeHtml(f.status || 'Peer Offline')}</span>`;
+          progressCell = `<span style="color: #f6d32d; font-weight: 500; font-size: 11px;" title="${escapeHtml(f.error || f.status || 'Peer offline')}"><span class="emoji-face" aria-hidden="true">💤</span> ${escapeHtml(f.status || 'Peer Offline')}</span>`;
         } else if (f.state === 'downloading') {
           const prog = f.progress || 0;
           const statusLbl = f.status || 'Downloading';
@@ -1625,9 +1637,9 @@ function switchDetailTab(tab) {
             </div>
           `;
         } else if (f.state === 'completed' || isCompleted) {
-          progressCell = `<span style="color: #57e389; font-weight: 500; font-size: 11px;">✓ 100%</span>`;
+          progressCell = `<span style="color: #57e389; font-weight: 500; font-size: 11px;"><span class="emoji-face" aria-hidden="true">✓</span> 100%</span>`;
         } else if (f.state === 'failed') {
-          progressCell = `<span style="color: #ed333b; font-weight: 500; font-size: 11px;" title="${escapeHtml(f.error || 'Download failed')}">✗ Failed</span>`;
+          progressCell = `<span style="color: #ed333b; font-weight: 500; font-size: 11px;" title="${escapeHtml(f.error || 'Download failed')}"><span class="emoji-face" aria-hidden="true">✗</span> Failed</span>`;
         } else if (f.state === 'pending') {
           const pendingText = f.status || 'Pending';
           progressCell = `<span style="color: var(--adw-dim-label); font-size: 11px;">${escapeHtml(pendingText)}</span>`;
@@ -2633,17 +2645,17 @@ function generatePathBreadcrumbsHtml(r, idx) {
     let userStatusBadge = '';
     if (r.provider_type === 'soulseek') {
       if (r.peer_status === 'offline') {
-        userStatusBadge = ` <span style="background: rgba(246, 211, 45, 0.2); color: #f6d32d; font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 4px;" title="User is currently offline">💤 Offline</span>`;
+        userStatusBadge = ` <span style="background: rgba(246, 211, 45, 0.2); color: #f6d32d; font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 4px;" title="User is currently offline"><span class="emoji-face" aria-hidden="true">💤</span> Offline</span>`;
       } else if (r.free_slot === true || (r.free_slot === undefined && r.seeders > 0)) {
-        userStatusBadge = ` <span style="background: rgba(46, 194, 126, 0.15); color: #57e389; font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 4px;" title="Free upload slot available">⚡ Free Slot</span>`;
+        userStatusBadge = ` <span style="background: rgba(46, 194, 126, 0.15); color: #57e389; font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 4px;" title="Free upload slot available"><span class="emoji-face" aria-hidden="true">⚡</span> Free Slot</span>`;
       } else if (r.queue !== undefined || r.leechers !== undefined) {
         const q = r.queue !== undefined ? r.queue : r.leechers;
-        userStatusBadge = ` <span style="background: rgba(229, 165, 10, 0.15); color: #f6d32d; font-size: 10px; font-weight: 500; padding: 1px 5px; border-radius: 4px;" title="${q} queued files by this peer">⏳ Queue: ${q}</span>`;
+        userStatusBadge = ` <span style="background: rgba(229, 165, 10, 0.15); color: #f6d32d; font-size: 10px; font-weight: 500; padding: 1px 5px; border-radius: 4px;" title="${q} queued files by this peer"><span class="emoji-face" aria-hidden="true">⏳</span> Queue: ${q}</span>`;
       }
     }
     crumbs.push(`
       <span class="crumb-folder" title="Source User: ${escapeHtml(r.user)}. Click to view & download all files from this user." onclick="showGroupedDownload('user', '${escapeJs(r.user)}', event)">
-        👤 ${escapeHtml(r.user)}${userBadge}${userStatusBadge}
+        <span class="emoji-face" aria-hidden="true">👤</span> ${escapeHtml(r.user)}${userBadge}${userStatusBadge}
       </span>
     `);
   }
@@ -2686,19 +2698,19 @@ function generatePathBreadcrumbsHtml(r, idx) {
       const artistTitle = r.user ? `Artist Directory: ${escapeHtml(seg.name)} (shared by ${escapeHtml(r.user)}). Click to view & download all files in this artist directory.` : `Artist Directory: ${escapeHtml(seg.name)}. Click to view & download.`;
       crumbs.push(`
         <span class="crumb-folder" title="${artistTitle}" onclick="showGroupedDownload('artist', '${escapeJs(seg.name)}', event, ${userArg})">
-          🎤 ${escapeHtml(seg.name)}${badge}
+          <span class="emoji-face" aria-hidden="true">🎤</span> ${escapeHtml(seg.name)}${badge}
         </span>
       `);
     } else if (seg.isAlbum) {
       crumbs.push(`
         <span class="crumb-folder" style="font-weight: 600;" title="Album: ${escapeHtml(seg.name)}. Click to view & download." onclick="showGroupedDownload('album', '${escapeJs(seg.name)}', event, ${userArg})">
-          💿 ${escapeHtml(seg.name)}${badge}
+          <span class="emoji-face" aria-hidden="true">💿</span> ${escapeHtml(seg.name)}${badge}
         </span>
       `);
     } else {
       crumbs.push(`
         <span class="crumb-folder" title="Folder: ${escapeHtml(seg.name)}. Click to view & download." onclick="showGroupedDownload('folder', '${escapeJs(seg.name)}', event, ${userArg})">
-          📁 ${escapeHtml(seg.name)}${badge}
+          <span class="emoji-face" aria-hidden="true">📁</span> ${escapeHtml(seg.name)}${badge}
         </span>
       `);
     }
@@ -2840,7 +2852,7 @@ async function downloadGroupAsFolder(results, btn, groupTitle, userContext) {
     });
     const data = await res.json();
     if (data.status === 'ok') {
-      showToast(`✓ Added "${payload.name}" as folder download (${data.num_files || results.length} files)! Swarm will be created afterwards.`, "info", 4500);
+      showToast(`<span class="emoji-face" aria-hidden="true">✓</span> Added "${payload.name}" as folder download (${data.num_files || results.length} files)! Swarm will be created afterwards.`, "info", 4500);
       switchMainView('torrents');
       fetchTorrents();
     } else {
@@ -2851,7 +2863,7 @@ async function downloadGroupAsFolder(results, btn, groupTitle, userContext) {
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.innerHTML = `<span class="emoji-face" style="margin-right: 4px;">📥</span><span>Download Folder</span>`;
+      btn.innerHTML = `<span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">📥</span><span>Download Folder</span>`;
     }
   }
 }
@@ -2887,17 +2899,17 @@ function renderFolderTrackRow(item, itemIdx) {
   return `
     <div class="folder-track-row">
       <div style="display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; padding-right: 12px;">
-        <span class="emoji-face" style="font-size: 13px;">🎵</span>
+        <span class="emoji-face" aria-hidden="true" style="font-size: 13px;">🎵</span>
         <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500;" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
       </div>
       <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
         <span style="font-size: 11.5px; color: var(--adw-dim-label); font-weight: 500;">${itemSize}</span>
         <button class="btn btn-sm" style="font-size: 11px; padding: 2px 7px;" onclick="openInspectModal(${itemIdx})" title="Inspect file details">
-          <span class="emoji-face" style="margin-right: 2px;">📦</span>
+          <span class="emoji-face" aria-hidden="true" style="margin-right: 2px;">📦</span>
           <span>Inspect</span>
         </button>
         <button class="btn btn-primary btn-sm" style="font-size: 11px; padding: 2px 9px;" onclick="downloadFromSearch('${encodeURIComponent(item.magnet_uri)}', this)" title="Download track">
-          <span class="emoji-face" style="margin-right: 2px;">📥</span>
+          <span class="emoji-face" aria-hidden="true" style="margin-right: 2px;">📥</span>
           <span>Download</span>
         </button>
       </div>
@@ -3016,7 +3028,7 @@ function renderSearchResults() {
           <div>
             <span>No results matching <strong>${escapeHtml(currentPathFilter.label)}</strong></span>
           </div>
-          <button class="btn btn-sm" onclick="clearPathFilter()">✕ Show All Results</button>
+          <button class="btn btn-sm" onclick="clearPathFilter()"><span class="emoji-face" aria-hidden="true">✕</span> Show All Results</button>
         </div>
       `;
       empty.style.display = 'none';
@@ -3052,27 +3064,27 @@ function renderSearchResults() {
       if (currentPathFilter.user) {
         scopeBtn = `
           <button class="btn btn-sm" onclick="toggleArtistUserScope()" title="Expand to show this artist from all sharing users">
-            <span>👥 All Users</span>
+            <span><span class="emoji-face" aria-hidden="true">👥</span> All Users</span>
           </button>
         `;
       } else if (currentPathFilter.initialUser) {
         scopeBtn = `
           <button class="btn btn-sm" onclick="toggleArtistUserScope()" title="Limit this artist only to sharing user ${escapeHtml(currentPathFilter.initialUser)}">
-            <span>👤 Only ${escapeHtml(currentPathFilter.initialUser)}</span>
+            <span><span class="emoji-face" aria-hidden="true">👤</span> Only ${escapeHtml(currentPathFilter.initialUser)}</span>
           </button>
         `;
       }
       userScopeBtn = `
         ${scopeBtn}
         <button class="btn btn-sm" onclick="rereadSearchForArtist('${escapeJs(currentPathFilter.value)}', event, ${currentPathFilter.user ? `'${escapeJs(currentPathFilter.user)}'` : "''"})" title="Search all network providers for this artist">
-          <span class="emoji-face">🔍</span>
+          <span class="emoji-face" aria-hidden="true">🔍</span>
           <span>Search Network</span>
         </button>
       `;
     } else if (currentPathFilter.type === 'user') {
       userScopeBtn = `
         <button class="btn btn-sm" onclick="rereadSearchForUser('${escapeJs(currentPathFilter.value)}', event)" title="Search network for all files shared by this user">
-          <span class="emoji-face">🔍</span>
+          <span class="emoji-face" aria-hidden="true">🔍</span>
           <span>Search User's Shares</span>
         </button>
       `;
@@ -3097,7 +3109,7 @@ function renderSearchResults() {
     bannerHtml = `
       <div class="active-path-filter-bar">
         <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
-          <span class="emoji-face" style="font-size: 20px;">${bannerIcon}</span>
+          <span class="emoji-face" aria-hidden="true" style="font-size: 20px;">${bannerIcon}</span>
           <div style="min-width: 0;">
             <div style="font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
               <span>Grouped:</span>
@@ -3112,15 +3124,15 @@ function renderSearchResults() {
         <div style="display: flex; gap: 8px; align-items: center; flex-shrink: 0; flex-wrap: wrap;">
           ${userScopeBtn}
           <button class="btn btn-primary btn-sm" onclick="downloadAllInCurrentFilter(this)" title="Download all ${filtered.length} items as one organized folder download with automated swarm creation afterwards">
-            <span class="emoji-face" style="margin-right: 4px;">📥</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">📥</span>
             <span>${downloadLabel}</span>
           </button>
           <button class="btn btn-sm" onclick="openGroupInspectModal()" title="Inspect individual files in this group">
-            <span class="emoji-face" style="margin-right: 4px;">📦</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">📦</span>
             <span>Inspect</span>
           </button>
           <button class="btn btn-sm" onclick="clearPathFilter()" title="Show all results from search">
-            <span>✕ Show All</span>
+            <span><span class="emoji-face" aria-hidden="true">✕</span> Show All</span>
           </button>
         </div>
       </div>
@@ -3138,7 +3150,7 @@ function renderSearchResults() {
 
       if (currentPathFilter) {
         if (currentPathFilter.type === 'user') {
-          groupKey = r.user ? `👤 ${r.user}` : 'Shared User Collection';
+          groupKey = r.user ? `<span class="emoji-face" aria-hidden="true">👤</span> ${r.user}` : 'Shared User Collection';
           groupType = 'user';
         } else if (currentPathFilter.type === 'artist') {
           const artName = r.artist || currentPathFilter.value;
@@ -3231,7 +3243,7 @@ function renderSearchResults() {
         downloadBtnLabel = 'Download All from User';
       }
 
-      const albumStatsText = (albumCount > 1 || g.groupType === 'artist') ? `<span>💿 ${albumCount} ${albumCount === 1 ? 'album' : 'albums'}</span>` : '';
+      const albumStatsText = (albumCount > 1 || g.groupType === 'artist') ? `<span><span class="emoji-face" aria-hidden="true">💿</span> ${albumCount} ${albumCount === 1 ? 'album' : 'albums'}</span>` : '';
 
       let bodyHtml = '';
       if (albumCount > 1) {
@@ -3241,12 +3253,12 @@ function renderSearchResults() {
             <div class="folder-album-subgroup" style="margin-bottom: 10px; border: 1px solid rgba(128,128,128,0.12); border-radius: 6px; overflow: hidden;">
               <div style="padding: 7px 12px; background: rgba(128, 128, 128, 0.08); display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                 <div style="font-weight: 600; font-size: 12px; display: flex; align-items: center; gap: 6px; min-width: 0;">
-                  <span class="emoji-face">💿</span>
+                  <span class="emoji-face" aria-hidden="true">💿</span>
                   <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(albName)}</span>
                   <span style="font-size: 11px; opacity: 0.7; font-weight: normal; white-space: nowrap;">(${albItems.length} ${albItems.length === 1 ? 'track' : 'tracks'} &bull; ${formatBytes(albBytes)})</span>
                 </div>
                 <button class="btn btn-sm" style="font-size: 10.5px; padding: 2px 8px; flex-shrink: 0;" onclick="downloadAlbumSubgroup(${groupIdx}, '${escapeJs(albName)}', this)" title="Download just ${escapeHtml(albName)} as a folder">
-                  <span class="emoji-face" style="margin-right: 2px;">📥</span>
+                  <span class="emoji-face" aria-hidden="true" style="margin-right: 2px;">📥</span>
                   <span>Download Album</span>
                 </button>
               </div>
@@ -3263,14 +3275,14 @@ function renderSearchResults() {
       const isGroupOffline = g.peer_status === 'offline' || g.items.some(it => it.result.peer_status === 'offline');
       let slotStatHtml = '';
       if (isGroupOffline) {
-        slotStatHtml = `<span style="background: rgba(246, 211, 45, 0.2); color: #f6d32d; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px;">💤 Peer Offline</span>`;
+        slotStatHtml = `<span style="background: rgba(246, 211, 45, 0.2); color: #f6d32d; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px;"><span class="emoji-face" aria-hidden="true">💤</span> Peer Offline</span>`;
       } else if (g.provider_type === 'soulseek') {
         const hasFreeSlot = g.items.some(it => it.result.free_slot === true || (it.result.free_slot === undefined && (it.result.seeders || 0) > 0));
         const queueLen = g.items[0]?.result?.queue !== undefined ? g.items[0].result.queue : (g.items[0]?.result?.leechers || 0);
         if (hasFreeSlot) {
-          slotStatHtml = `<span style="color: #57e389; font-weight: 600; font-size: 11px;">⚡ Free Slot</span>`;
+          slotStatHtml = `<span style="color: #57e389; font-weight: 600; font-size: 11px;"><span class="emoji-face" aria-hidden="true">⚡</span> Free Slot</span>`;
         } else {
-          slotStatHtml = `<span style="color: #f6d32d; font-weight: 500; font-size: 11px;">⏳ In Queue (${queueLen})</span>`;
+          slotStatHtml = `<span style="color: #f6d32d; font-weight: 500; font-size: 11px;"><span class="emoji-face" aria-hidden="true">⏳</span> In Queue (${queueLen})</span>`;
         }
       }
 
@@ -3279,7 +3291,7 @@ function renderSearchResults() {
           <div class="folder-group-header">
             <div style="flex: 1; min-width: 0;">
               <div class="folder-group-title" title="${escapeHtml(g.key)}">
-                <span class="emoji-face" style="font-size: 16px;">${groupIcon}</span>
+                <span class="emoji-face" aria-hidden="true" style="font-size: 16px;">${groupIcon}</span>
                 <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(g.key)}</span>
               </div>
               <div style="margin-top: 4px;">
@@ -3295,11 +3307,11 @@ function renderSearchResults() {
             </div>
             <div class="folder-group-actions" onclick="event.stopPropagation()">
               <button class="btn btn-sm" title="Inspect files and directory tree" onclick="openInspectModal(${firstResultIdx})">
-                <span class="emoji-face" style="margin-right: 3px;">📦</span>
+                <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">📦</span>
                 <span>Files</span>
               </button>
               <button class="btn ${isGroupOffline ? 'btn-warning' : 'btn-primary'} btn-sm" title="${isGroupOffline ? 'Peer is currently offline. Download will start and resume once user reconnects.' : 'Download entire folder as single download with automated swarm creation afterwards'}" onclick="downloadFolderGroup(${groupIdx}, this)">
-                <span class="emoji-face" style="margin-right: 3px;">📥</span>
+                <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">📥</span>
                 <span>${isGroupOffline ? downloadBtnLabel + ' (User Offline)' : downloadBtnLabel}</span>
               </button>
             </div>
@@ -3326,7 +3338,7 @@ function renderSearchResults() {
     if (r.seeders !== undefined && r.seeders >= 0) {
       if (r.provider_type === 'soulseek') {
         if (r.peer_status === 'offline') {
-          seedersHtml = `<span style="background: rgba(246, 211, 45, 0.2); color: #f6d32d; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px;">💤 Peer Offline</span>`;
+          seedersHtml = `<span style="background: rgba(246, 211, 45, 0.2); color: #f6d32d; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px;"><span class="emoji-face" aria-hidden="true">💤</span> Peer Offline</span>`;
           leechersHtml = `<span>User unreachable</span>`;
         } else {
           const isFree = r.free_slot === true || (r.free_slot === undefined && r.seeders > 0);
@@ -3392,7 +3404,7 @@ function renderSearchResults() {
         </div>
         <div style="display: flex; gap: 6px; align-items: center; flex-shrink: 0;">
           <button class="btn" title="Inspect files inside this entry" aria-label="Inspect files for ${escapeHtml(r.title)}" onclick="openInspectModal(${idx})">
-            <span class="emoji-face" style="margin-right: 4px;">📦</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">📦</span>
             <span>Files</span>
           </button>
           <button class="btn btn-icon" title="Copy Magnet / Link" aria-label="Copy link for ${escapeHtml(r.title)}" onclick="copyToClipboard('${escapeJs(r.magnet_uri || '')}', this)">${ICONS.magnet}</button>
@@ -3650,8 +3662,8 @@ function renderInspectFiles(files) {
               <span style="font-size: 11px; color: var(--adw-dim-label); font-weight: normal; margin-right: 4px; white-space: nowrap;">
                 ${groupFiles.length} file${groupFiles.length !== 1 ? 's' : ''} • ${formatBytes(groupTotalBytes)}
               </span>
-              <button type="button" class="btn btn-sm" style="font-size: 10.5px; padding: 2px 7px;" onclick="selectOnlyInspectFolder('${escapeHtml(dirPath)}', event)" title="Select only files in this directory">✔️ Select</button>
-              <button type="button" class="btn btn-sm btn-primary" style="font-size: 10.5px; padding: 2px 8px;" onclick="downloadInspectFolder('${escapeHtml(dirPath)}', event)" title="Download all files in this directory immediately">📥 Download Folder</button>
+              <button type="button" class="btn btn-sm" style="font-size: 10.5px; padding: 2px 7px;" onclick="selectOnlyInspectFolder('${escapeHtml(dirPath)}', event)" title="Select only files in this directory"><span class="emoji-face" aria-hidden="true">✔️</span> Select</button>
+              <button type="button" class="btn btn-sm btn-primary" style="font-size: 10.5px; padding: 2px 8px;" onclick="downloadInspectFolder('${escapeHtml(dirPath)}', event)" title="Download all files in this directory immediately"><span class="emoji-face" aria-hidden="true">📥</span> Download Folder</button>
             </div>
           </div>
         ` : ''}
@@ -4521,7 +4533,7 @@ async function loadBrowserDir(dirPath = '') {
     listEl.innerHTML = data.items.map(item => `
       <div class="browser-item" onclick="onBrowserItemClick('${encodeURIComponent(item.path)}', ${item.is_dir}, this)" ondblclick="onBrowserItemDblClick('${encodeURIComponent(item.path)}', ${item.is_dir})" style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 6px; cursor: pointer; user-select: none;">
         <div style="display: flex; align-items: center; gap: 8px;">
-          <span class="emoji-face" style="font-size: 14px;">${item.is_dir ? '📁' : '📄'}</span>
+          <span class="emoji-face" aria-hidden="true" style="font-size: 14px;">${item.is_dir ? '📁' : '📄'}</span>
           <span style="font-size: 12.5px; font-weight: ${item.is_dir ? '600' : 'normal'};">${item.name}</span>
         </div>
         ${!item.is_dir ? `<span style="font-size: 11px; color: var(--adw-dim-label);">${formatBytes(item.size)}</span>` : ''}
@@ -4773,7 +4785,7 @@ function renderFoundPanel() {
   host.innerHTML = `
     <div class="found-panel">
       <div style="display: flex; align-items: center; gap: 8px;">
-        <span style="font-size: 12.5px;">📥 <strong>${escapeHtml(summary)}</strong></span>
+        <span style="font-size: 12.5px;"><span class="emoji-face" aria-hidden="true">📥</span> <strong>${escapeHtml(summary)}</strong></span>
         <span style="flex: 1;"></span>
         ${leftovers > 0 ? `<button class="btn" style="padding: 2px 10px; font-size: 11.5px;" title="Delete the .torrent files Digwire made for downloads whose files are gone" onclick="cleanupFoundTorrents(this)">Clean up ${leftovers}</button>` : ''}
         <button class="btn" style="padding: 2px 10px; font-size: 11.5px;" onclick="toggleFoundPanel()">${foundPanelOpen ? 'Hide' : 'Show'}</button>
@@ -4871,7 +4883,7 @@ function renderHealthBanner() {
   }
   bar.style.display = 'block';
   bar.innerHTML = `<div style="background: rgba(237, 51, 59, 0.14); border: 1px solid rgba(237, 51, 59, 0.5); color: #ed333b; border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; font-size: 12px;">
-      <strong>⚠️ Something is going wrong.</strong> ${escapeHtml(problems.join(' · '))}.
+      <strong><span class="emoji-face" aria-hidden="true">⚠️</span> Something is going wrong.</strong> ${escapeHtml(problems.join(' · '))}.
       <span style="color: var(--adw-dim-label);">The full details are in the log: ~/.cache/digwire/digwire.log</span>
     </div>`;
 }

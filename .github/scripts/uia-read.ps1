@@ -31,12 +31,19 @@ function FindWindow {
 
 $lines = New-Object System.Collections.Generic.List[string]
 $stats = @{ elements = 0; named = 0; found = $false }
+# text a braille display would show that is only emoji (decoration a screen
+# reader should skip), and buttons with no name at all
+$emojiOnly = New-Object System.Collections.Generic.List[string]
+$unnamed = New-Object System.Collections.Generic.List[string]
+$emoji = '^[\p{So}\p{Sk}\uFE0F\u200D\s\uD800-\uDFFF]+$'
+
 function Describe($el, $depth) {
     if ($depth -gt 40) { return }
     $c = $el.Current
     $stats.elements++
     if ($c.Name) { $stats.named++ }
     if ($c.Name -eq $ExpectName) { $stats.found = $true }
+    if ($c.ControlType -eq [System.Windows.Automation.ControlType]::Text -and $c.Name -and $c.Name -match $emoji) { $emojiOnly.Add($c.Name) }
     $type = $c.ControlType.ProgrammaticName -replace '^ControlType\.', ''
     $lines.Add(("  " * $depth) + "$type '$($c.Name)'")
     $child = $TW.GetFirstChild($el)
@@ -52,7 +59,7 @@ $window = $null
 for ($i = 0; $i -lt $WaitSeconds; $i++) {
     if (-not $window) { $window = FindWindow }
     if ($window) {
-        $lines.Clear(); $stats.elements = 0; $stats.named = 0; $stats.found = $false
+        $lines.Clear(); $stats.elements = 0; $stats.named = 0; $stats.found = $false; $emojiOnly.Clear()
         Describe $window 0
         if ($stats.found) { break }
     }
@@ -75,3 +82,7 @@ if (-not $stats.found) {
     exit 1
 }
 Write-Output "found '$ExpectName'"
+if ($emojiOnly.Count -gt 0) {
+    Write-Output "text that is only emoji ($($emojiOnly.Count)): $($emojiOnly -join ' ')"
+    exit 1
+}

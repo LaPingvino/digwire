@@ -26,7 +26,7 @@
         <img src="digwire.png" alt="Digwire application logo" style="width: 26px; height: 26px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.4);">
         <span>Digwire</span>
         <span class="app-badge" aria-label="Peer to peer BitTorrent and Web client">P2P</span>
-        <span id="germany-mode-badge" class="germany-badge" style="display: none; cursor: pointer;" title="Germany Safe Leech Mode Active: Piece uploads and post-completion seeding are completely disabled. Click to configure." aria-label="Germany Mode Active: Uploads disabled" onclick="openSettingsModal()">🇩🇪 Zero-Upload Mode</span>
+        <span id="germany-mode-badge" class="germany-badge" style="display: none; cursor: pointer;" title="Germany Safe Leech Mode Active: Piece uploads and post-completion seeding are completely disabled. Click to configure." aria-label="Germany Mode Active: Uploads disabled" onclick="openSettingsModal()"><span class="emoji-face" aria-hidden="true">🇩🇪</span> Zero-Upload Mode</span>
       </div>
 
       <!-- Main Navigation -->
@@ -39,25 +39,25 @@
     <!-- Filter Switcher (When in Torrents View) -->
     <div class="view-switcher" id="torrent-filters" role="group" aria-label="Transfer status filter">
       <button class="view-btn active" id="filter-btn-all" onclick="setFilter('all')" aria-label="Show all transfers">All</button>
-      <button class="view-btn" id="filter-btn-downloading" onclick="setFilter('downloading')" aria-label="Show downloading transfers">⬇️ Downloading</button>
-      <button class="view-btn" id="filter-btn-completed" onclick="setFilter('completed')" aria-label="Show completed and seeding transfers">✔️ Completed</button>
+      <button class="view-btn" id="filter-btn-downloading" onclick="setFilter('downloading')" aria-label="Show downloading transfers"><span class="emoji-face" aria-hidden="true">⬇️</span> Downloading</button>
+      <button class="view-btn" id="filter-btn-completed" onclick="setFilter('completed')" aria-label="Show completed and seeding transfers"><span class="emoji-face" aria-hidden="true">✔️</span> Completed</button>
     </div>
 
     <!-- Actions -->
     <div class="header-group">
       <button class="btn btn-primary" onclick="openAddModal()" aria-label="Add download by URL, magnet, or torrent file (Ctrl+N)">
-        <span class="emoji-face" style="margin-right: 4px;">➕</span>
+        <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">➕</span>
         <span>Add</span>
       </button>
       <button class="btn" title="Create & Share Torrent (FrostWire Send) (Ctrl+S)" onclick="openSendModal()" aria-label="Create and seed new torrent">
-        <span class="emoji-face" style="margin-right: 4px;">📤</span>
+        <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">📤</span>
         <span>Send</span>
       </button>
       <button class="btn btn-icon" title="Open Download Folder" onclick="openDownloadFolder()" aria-label="Open download folder in system file manager">
-        <span class="emoji-face">📂</span>
+        <span class="emoji-face" aria-hidden="true">📂</span>
       </button>
       <button class="btn btn-icon" title="Preferences (Ctrl+,)" onclick="openSettingsModal()" aria-label="Preferences and search provider settings">
-        <span class="emoji-face">⚙️</span>
+        <span class="emoji-face" aria-hidden="true">⚙️</span>
       </button>
     </div>
   </header>
@@ -79,12 +79,12 @@
       </div>
       <div id="torrents-empty" class="empty-state" style="display: none;" role="status">
         <div class="empty-icon" aria-hidden="true">
-          <span class="emoji-face" style="font-size: 48px;">📥</span>
+          <span class="emoji-face" aria-hidden="true" style="font-size: 48px;">📥</span>
         </div>
         <h3>No Transfers</h3>
         <p style="margin-top: 6px; font-size: 13px;">Add a magnet link, HTTP direct URL, infohash, or .torrent file.</p>
         <button class="btn btn-primary" style="margin-top: 16px;" onclick="openAddModal()">
-          <span class="emoji-face" style="margin-right: 4px;">➕</span>
+          <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">➕</span>
           <span>Add Download</span>
         </button>
       </div>
@@ -96,7 +96,7 @@
         <form onsubmit="handleSearchSubmit(event)" class="search-input-group" role="search">
           <input type="text" id="search-input" class="input-text" placeholder="Search across BTDigg, BitSearch, Soulseek P2P, The Pirate Bay, EZTV, YTS, Scribd..." autocomplete="off" aria-label="Search torrents and magnets">
           <button type="submit" class="btn btn-primary" id="search-submit-btn" aria-label="Submit search query">
-            <span class="emoji-face" style="margin-right: 4px;">🔍</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">🔍</span>
             <span>Search</span>
           </button>
         </form>
@@ -109,7 +109,7 @@
         </div>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <button type="button" class="btn btn-sm" id="search-group-toggle-btn" onclick="toggleSearchGroupMode()" title="Toggle Directory / Album Grouping" style="font-size: 11.5px; padding: 4px 10px; display: inline-flex; align-items: center; gap: 4px;">
-            <span class="emoji-face">📁</span>
+            <span class="emoji-face" aria-hidden="true">📁</span>
             <span id="search-group-toggle-label">Group by Folder</span>
           </button>
           <div style="display: flex; align-items: center; gap: 6px;">
@@ -133,7 +133,7 @@
 
       <div id="search-empty" class="empty-state" style="display: none;" role="status">
         <div class="empty-icon" aria-hidden="true">
-          <span class="emoji-face" style="font-size: 48px;">🔍</span>
+          <span class="emoji-face" aria-hidden="true" style="font-size: 48px;">🔍</span>
         </div>
         <h3>No Results Found</h3>
         <p style="margin-top: 6px; font-size: 13px;">Try different keywords or adjust your search provider filters.</p>
@@ -145,13 +145,13 @@
   <!-- Libadwaita Bottom Status Bar -->
   <footer class="adw-status-bar" role="contentinfo" aria-label="Network and transfer status bar">
     <div class="status-rates" aria-label="Transfer Speeds">
-      <span id="stat-download-rate" style="display: inline-flex; align-items: center;" aria-label="Download rate"><span class="emoji-face" style="margin-right: 3px;">⬇️</span> 0 KB/s</span>
-      <span id="stat-upload-rate" style="display: inline-flex; align-items: center;" aria-label="Upload rate"><span class="emoji-face" style="margin-right: 3px;">⬆️</span> 0 KB/s</span>
+      <span id="stat-download-rate" style="display: inline-flex; align-items: center;" aria-label="Download rate"><span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">⬇️</span> 0 KB/s</span>
+      <span id="stat-upload-rate" style="display: inline-flex; align-items: center;" aria-label="Upload rate"><span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">⬆️</span> 0 KB/s</span>
     </div>
     <div id="stat-swarms-pill" class="status-swarm-breakdown" aria-label="Active Swarms Breakdown" title="Active swarm distribution across protocols"></div>
     <div style="display: flex; gap: 16px; align-items: center;">
       <span id="stat-active-count" aria-label="Active transfer count">0 active transfers</span>
-      <span id="stat-dht-nodes" aria-label="Connected DHT nodes"><span class="emoji-face" style="margin-right: 3px;">🌐</span> DHT: 0 nodes</span>
+      <span id="stat-dht-nodes" aria-label="Connected DHT nodes"><span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">🌐</span> DHT: 0 nodes</span>
     </div>
   </footer>
 
@@ -160,7 +160,7 @@
     <div class="modal-box">
       <div class="modal-header">
         <div class="modal-title" id="modal-add-title">Add Download</div>
-        <button class="btn btn-icon" onclick="closeAddModal()" title="Close" aria-label="Close add download modal"><span class="emoji-face">✖️</span></button>
+        <button class="btn btn-icon" onclick="closeAddModal()" title="Close" aria-label="Close add download modal"><span class="emoji-face" aria-hidden="true">✖️</span></button>
       </div>
       <div class="form-group">
         <label class="form-label" for="add-magnet-input">Magnet Link, Direct HTTP/HTTPS Web URL, or InfoHash</label>
@@ -174,7 +174,7 @@
       <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;">
         <button class="btn" onclick="closeAddModal()">Cancel</button>
         <button class="btn btn-primary" onclick="submitAddTorrent()">
-          <span class="emoji-face" style="margin-right: 4px;">➕</span>
+          <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">➕</span>
           <span>Add Download</span>
         </button>
       </div>
@@ -186,13 +186,13 @@
     <div class="modal-box" style="max-width: 580px;">
       <div class="modal-header">
         <div class="modal-title" id="modal-send-title">Create & Seed Torrent</div>
-        <button class="btn btn-icon" onclick="closeSendModal()" title="Close" aria-label="Close create torrent modal"><span class="emoji-face">✖️</span></button>
+        <button class="btn btn-icon" onclick="closeSendModal()" title="Close" aria-label="Close create torrent modal"><span class="emoji-face" aria-hidden="true">✖️</span></button>
       </div>
 
       <div class="view-switcher" role="tablist" aria-label="Source Mode" style="align-self: flex-start; margin-bottom: 12px;">
         <button class="view-btn active" id="send-tab-local" role="tab" aria-selected="true" onclick="switchSendTab('local')">Local File / Folder</button>
         <button class="view-btn" id="send-tab-bridge" role="tab" aria-selected="false" onclick="switchSendTab('bridge')">
-          <span class="emoji-face" style="margin-right: 3px;">🌐</span><span>Web URL Bridge (Zero-Disk)</span>
+          <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">🌐</span><span>Web URL Bridge (Zero-Disk)</span>
         </button>
       </div>
 
@@ -203,11 +203,11 @@
             <div style="display: flex; gap: 8px;">
               <input type="text" id="send-path-input" class="input-text" placeholder="/path/to/file/or/folder" style="flex: 1;">
               <button class="btn" type="button" onclick="openFilePicker('file')" title="Browse File" aria-label="Choose local file to seed">
-                <span class="emoji-face" style="margin-right: 3px;">📄</span>
+                <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">📄</span>
                 <span>Choose File</span>
               </button>
               <button class="btn" type="button" onclick="openFilePicker('folder')" title="Browse Folder" aria-label="Choose local folder to seed">
-                <span class="emoji-face" style="margin-right: 3px;">📁</span>
+                <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">📁</span>
                 <span>Choose Folder</span>
               </button>
             </div>
@@ -244,7 +244,7 @@
         <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
           <button class="btn" onclick="closeSendModal()">Cancel</button>
           <button class="btn btn-primary" id="btn-create-torrent" onclick="submitCreateTorrent()">
-            <span class="emoji-face" style="margin-right: 4px;">🚀</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">🚀</span>
             <span>Create & Start Seeding</span>
           </button>
         </div>
@@ -253,7 +253,7 @@
       <!-- Result View after creation -->
       <div id="send-result-view" style="display: none; flex-direction: column; gap: 12px;" role="status">
         <div style="color: var(--adw-success); font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px;">
-          <span class="emoji-face" style="font-size: 16px;">✔️</span>
+          <span class="emoji-face" aria-hidden="true" style="font-size: 16px;">✔️</span>
           <span>Torrent Created & Now Seeding!</span>
         </div>
         <div class="form-group">
@@ -261,15 +261,15 @@
           <div style="display: flex; gap: 6px;">
             <input type="text" id="created-magnet-val" class="input-text" readonly style="font-size: 11px; font-family: monospace;">
             <button class="btn btn-primary" onclick="copyValue('created-magnet-val')" id="btn-copy-created-main">
-              <span class="emoji-face" style="margin-right: 4px;">📋</span>Copy Full
+              <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">📋</span>Copy Full
             </button>
           </div>
           <div id="created-magnet-split-btns" style="display: none; gap: 6px; margin-top: 6px; flex-wrap: wrap;">
             <button class="btn" style="padding: 2px 8px; font-size: 11px;" id="btn-copy-created-v1" onclick="copyCreatedSplitMagnet('v1')">
-              📋 Copy v1 Only (Legacy)
+              <span class="emoji-face" aria-hidden="true">📋</span> Copy v1 Only (Legacy)
             </button>
             <button class="btn" style="padding: 2px 8px; font-size: 11px;" id="btn-copy-created-v2" onclick="copyCreatedSplitMagnet('v2')">
-              ⚡ Copy v2 Only (BEP 52)
+              <span class="emoji-face" aria-hidden="true">⚡</span> Copy v2 Only (BEP 52)
             </button>
           </div>
         </div>
@@ -278,7 +278,7 @@
           <div style="display: flex; gap: 6px;">
             <input type="text" id="created-hash-val" class="input-text" readonly style="font-size: 11px; font-family: monospace;">
             <button class="btn" onclick="copyValue('created-hash-val')">
-              <span class="emoji-face" style="margin-right: 4px;">📋</span>Copy Hash
+              <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">📋</span>Copy Hash
             </button>
           </div>
         </div>
@@ -294,7 +294,7 @@
     <div class="modal-box" style="max-width: 650px; max-height: 85vh; display: flex; flex-direction: column;">
       <div class="modal-header">
         <div class="modal-title" id="detail-modal-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 500px;">Torrent Details</div>
-        <button class="btn btn-icon" onclick="closeDetailsModal()" title="Close" aria-label="Close details dialog"><span class="emoji-face">✖️</span></button>
+        <button class="btn btn-icon" onclick="closeDetailsModal()" title="Close" aria-label="Close details dialog"><span class="emoji-face" aria-hidden="true">✖️</span></button>
       </div>
 
       <!-- Details View Switcher -->
@@ -314,19 +314,19 @@
       <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--adw-border); padding-top: 12px; margin-top: 8px; flex-wrap: wrap; gap: 8px;">
         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
           <button class="btn" onclick="copyCurrentMagnet('full')" aria-label="Copy Magnet URI" id="btn-detail-copy-magnet">
-            <span style="margin-right: 4px;">🧲</span>Copy Magnet
+            <span style="margin-right: 4px;"><span class="emoji-face" aria-hidden="true">🧲</span></span>Copy Magnet
           </button>
           <button class="btn" onclick="copyCurrentMagnet('v1')" id="btn-detail-copy-v1" style="display: none;" title="Copy v1-only magnet for legacy clients">
-            📋 v1 Only
+            <span class="emoji-face" aria-hidden="true">📋</span> v1 Only
           </button>
           <button class="btn" onclick="copyCurrentMagnet('v2')" id="btn-detail-copy-v2" style="display: none;" title="Copy pure BEP 52 v2 SHA-256 magnet">
-            ⚡ v2 Only
+            <span class="emoji-face" aria-hidden="true">⚡</span> v2 Only
           </button>
           <button class="btn" onclick="exportCurrentTorrentFile(this)" aria-label="Export and save .torrent file">
-            <span style="margin-right: 4px;">💾</span>Save .torrent
+            <span style="margin-right: 4px;"><span class="emoji-face" aria-hidden="true">💾</span></span>Save .torrent
           </button>
           <button class="btn" onclick="if(currentDetailData) verifyTorrent(currentDetailData.info_hash, this)" aria-label="Verify local data integrity on disk">
-            <span style="margin-right: 4px;">🔄</span>Verify Local Data
+            <span style="margin-right: 4px;"><span class="emoji-face" aria-hidden="true">🔄</span></span>Verify Local Data
           </button>
         </div>
         <button class="btn" onclick="closeDetailsModal()">Close</button>
@@ -339,10 +339,10 @@
     <div class="modal-box" style="max-width: 760px; max-height: 88vh; display: flex; flex-direction: column;">
       <div class="modal-header">
         <div class="modal-title" id="modal-inspect-title" style="display: flex; align-items: center; gap: 8px;">
-          <span class="emoji-face">📦</span>
+          <span class="emoji-face" aria-hidden="true">📦</span>
           <span>Contents & Selective Download</span>
         </div>
-        <button class="btn btn-icon" onclick="closeInspectModal()" title="Close" aria-label="Close preview dialog"><span class="emoji-face">✖️</span></button>
+        <button class="btn btn-icon" onclick="closeInspectModal()" title="Close" aria-label="Close preview dialog"><span class="emoji-face" aria-hidden="true">✖️</span></button>
       </div>
 
       <div id="inspect-header-info" style="margin-bottom: 10px; background: rgba(0,0,0,0.2); padding: 12px 14px; border-radius: var(--adw-radius-sm); border: 1px solid var(--adw-border);">
@@ -360,10 +360,10 @@
           <input type="text" id="inspect-file-filter" class="input-text" placeholder="Filter files or folders..." oninput="filterInspectFiles(this.value)" style="font-size: 12px; padding: 5px 9px; width: 100%;" aria-label="Filter file list">
         </div>
         <div style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap;">
-          <button class="btn" style="padding: 3px 8px; font-size: 11px;" onclick="inspectSelectAll(true)" title="Select all files">✔️ All</button>
-          <button class="btn" style="padding: 3px 8px; font-size: 11px;" onclick="inspectSelectAll(false)" title="Deselect all files">✖️ None</button>
-          <button class="btn" style="padding: 3px 8px; font-size: 11px;" onclick="inspectSelectByType('audio')" title="Select audio tracks only (FLAC, MP3, WAV, etc.)">🎵 Audio</button>
-          <button class="btn" style="padding: 3px 8px; font-size: 11px;" onclick="inspectSelectByType('video')" title="Select video files only">🎬 Video</button>
+          <button class="btn" style="padding: 3px 8px; font-size: 11px;" onclick="inspectSelectAll(true)" title="Select all files"><span class="emoji-face" aria-hidden="true">✔️</span> All</button>
+          <button class="btn" style="padding: 3px 8px; font-size: 11px;" onclick="inspectSelectAll(false)" title="Deselect all files"><span class="emoji-face" aria-hidden="true">✖️</span> None</button>
+          <button class="btn" style="padding: 3px 8px; font-size: 11px;" onclick="inspectSelectByType('audio')" title="Select audio tracks only (FLAC, MP3, WAV, etc.)"><span class="emoji-face" aria-hidden="true">🎵</span> Audio</button>
+          <button class="btn" style="padding: 3px 8px; font-size: 11px;" onclick="inspectSelectByType('video')" title="Select video files only"><span class="emoji-face" aria-hidden="true">🎬</span> Video</button>
           <span id="inspect-selection-summary" style="font-size: 11.5px; font-weight: 600; color: var(--adw-accent-color); margin-left: 6px; white-space: nowrap;">Selected: —</span>
         </div>
       </div>
@@ -376,22 +376,22 @@
       <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--adw-border); padding-top: 12px; margin-top: 10px; flex-wrap: wrap; gap: 8px;">
         <div style="display: flex; gap: 6px;">
           <button class="btn" id="inspect-copy-magnet-btn" onclick="copyInspectMagnet(this)" aria-label="Copy Magnet URI">
-            <span class="emoji-face" style="margin-right: 4px;">🧲</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">🧲</span>
             <span>Copy Magnet</span>
           </button>
           <button class="btn" id="inspect-save-torrent-btn" onclick="saveInspectTorrentFile(this)" aria-label="Save .torrent file">
-            <span class="emoji-face" style="margin-right: 4px;">💾</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">💾</span>
             <span>Save .torrent</span>
           </button>
         </div>
         <div style="display: flex; gap: 8px;">
           <button class="btn" onclick="closeInspectModal()">Close</button>
           <button class="btn" id="inspect-download-full-btn" onclick="startDownloadFromInspect(this, false)" title="Download all files in this torrent">
-            <span class="emoji-face" style="margin-right: 4px;">📥</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">📥</span>
             <span>Download All</span>
           </button>
           <button class="btn btn-primary" id="inspect-download-btn" onclick="startDownloadFromInspect(this, true)" title="Download only selected files and directories">
-            <span class="emoji-face" style="margin-right: 4px;">📥</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">📥</span>
             <span id="inspect-download-btn-text">Download Selected</span>
           </button>
         </div>
@@ -404,7 +404,7 @@
     <div class="modal-box" style="max-width: 440px;">
       <div class="modal-header">
         <div class="modal-title" id="modal-delete-title">Remove Torrent</div>
-        <button class="btn btn-icon" onclick="closeDeleteModal()" title="Close" aria-label="Close remove dialog"><span class="emoji-face">✖️</span></button>
+        <button class="btn btn-icon" onclick="closeDeleteModal()" title="Close" aria-label="Close remove dialog"><span class="emoji-face" aria-hidden="true">✖️</span></button>
       </div>
       <p id="delete-modal-msg" style="font-size: 13px; color: var(--adw-dim-label); line-height: 1.4;">
         Are you sure you want to remove this torrent?
@@ -412,7 +412,7 @@
       <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;">
         <button class="btn" style="justify-content: flex-start; padding: 10px 14px;" onclick="confirmDelete(false)" aria-label="Remove torrent from client but keep files on disk">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <span class="emoji-face" style="font-size: 20px;">🗑️</span>
+            <span class="emoji-face" aria-hidden="true" style="font-size: 20px;">🗑️</span>
             <div>
               <div style="font-weight: 600;">Remove from Digwire</div>
               <div style="font-size: 11px; color: var(--adw-dim-label);">Keep downloaded files on your disk</div>
@@ -421,7 +421,7 @@
         </button>
         <button class="btn" style="justify-content: flex-start; padding: 10px 14px; border-color: rgba(224, 27, 36, 0.4); color: var(--adw-error);" onclick="confirmDelete(true)" aria-label="Permanently delete torrent and downloaded files from disk">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <span class="emoji-face" style="font-size: 20px;">💥</span>
+            <span class="emoji-face" aria-hidden="true" style="font-size: 20px;">💥</span>
             <div>
               <div style="font-weight: 600;">Delete Torrent and Data Files</div>
               <div style="font-size: 11px; color: var(--adw-dim-label);">Permanently destroy and purge downloaded files from disk</div>
@@ -440,7 +440,7 @@
     <div class="modal-box" style="max-width: 720px; max-height: 88vh; display: flex; flex-direction: column;">
       <div class="modal-header">
         <div class="modal-title" id="modal-settings-title">Preferences & Search Engines</div>
-        <button class="btn btn-icon" onclick="closeSettingsModal()" title="Close" aria-label="Close preferences dialog"><span class="emoji-face">✖️</span></button>
+        <button class="btn btn-icon" onclick="closeSettingsModal()" title="Close" aria-label="Close preferences dialog"><span class="emoji-face" aria-hidden="true">✖️</span></button>
       </div>
 
       <!-- Settings Tab Switcher -->
@@ -456,15 +456,15 @@
           <span style="font-size: 12px; color: var(--adw-dim-label);">Configure BitTorrent DHT, API, and Web search engines</span>
           <div style="display: flex; gap: 6px;">
             <button class="btn" style="font-size: 11px; padding: 4px 8px; display: inline-flex; align-items: center; gap: 3px;" onclick="triggerPreseedDHT()" title="Import thousands of popular/verified torrents into local DHT offline cache" aria-label="Preseed offline DHT cache with top verified torrents">
-              <span class="emoji-face" style="margin-right: 3px;">⚡</span>
+              <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">⚡</span>
               <span>Preseed DHT Cache</span>
             </button>
             <button class="btn" style="font-size: 11px; padding: 4px 8px; display: inline-flex; align-items: center; gap: 3px;" onclick="resetProvidersToDefault()" aria-label="Reset all search providers to defaults">
-              <span class="emoji-face" style="margin-right: 3px;">🔄</span>
+              <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">🔄</span>
               <span>Reset Defaults</span>
             </button>
             <button class="btn btn-primary" style="font-size: 11px; padding: 4px 10px;" onclick="openAddProviderModal()" aria-label="Add custom search provider">
-              <span class="emoji-face" style="margin-right: 3px;">➕</span>
+              <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">➕</span>
               <span>Add Provider</span>
             </button>
           </div>
@@ -482,7 +482,7 @@
           <div style="display: flex; gap: 8px;">
             <input type="text" id="cfg-download-dir" class="input-text" style="flex: 1;">
             <button class="btn" onclick="openFilePicker('folder')" aria-label="Browse for download directory">
-              <span class="emoji-face" style="margin-right: 3px;">📁</span>Browse...
+              <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">📁</span>Browse...
             </button>
           </div>
         </div>
@@ -506,7 +506,7 @@
           <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;">
             <div>
               <div style="display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13.5px; color: var(--adw-fg-color);">
-                <span>🇩🇪 Germany Mode (Safe Leech / Zero Upload)</span>
+                <span><span class="emoji-face" aria-hidden="true">🇩🇪</span> Germany Mode (Safe Leech / Zero Upload)</span>
               </div>
               <div style="font-size: 12px; color: var(--adw-dim-label); margin-top: 4px; line-height: 1.4;">
                 Completely disables piece uploads to peers and prevents post-completion seeding. Designed to protect users against automated copyright monitoring honeypots and legal letters (Abmahnung).
@@ -523,7 +523,7 @@
         <div class="card" style="padding: 12px 14px; border: 1px solid var(--adw-border); border-radius: 8px; background: var(--adw-card-bg, rgba(255,255,255,0.03));">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
             <div style="display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13.5px; color: var(--adw-fg-color);">
-              <span class="emoji-face">🐦</span>
+              <span class="emoji-face" aria-hidden="true">🐦</span>
               <span>Soulseek P2P Sharing</span>
             </div>
             <div style="display: flex; align-items: center; gap: 6px;">
@@ -531,7 +531,7 @@
                 Sharing disabled (0 folders, 0 files)
               </span>
               <button class="btn btn-icon" style="padding: 2px 6px; font-size: 11px;" title="Rescan Shared Files" onclick="rescanSoulseekShares()" aria-label="Rescan Soulseek shares">
-                <span class="emoji-face">🔄</span>
+                <span class="emoji-face" aria-hidden="true">🔄</span>
               </button>
             </div>
           </div>
@@ -569,7 +569,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <span style="font-size: 12px; color: var(--adw-dim-label);">Direct YAML editing of <code>config.yaml</code></span>
           <button class="btn" style="font-size: 11px; padding: 4px 8px; display: inline-flex; align-items: center; gap: 3px;" onclick="loadRawYAML()" aria-label="Reload YAML from disk">
-            <span class="emoji-face" style="margin-right: 3px;">🔄</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">🔄</span>
             <span>Reload YAML</span>
           </button>
         </div>
@@ -579,7 +579,7 @@
       <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; border-top: 1px solid var(--adw-border); padding-top: 12px;">
         <button class="btn" onclick="closeSettingsModal()">Close</button>
         <button class="btn btn-primary" id="btn-save-settings" onclick="saveSettings()">
-          <span class="emoji-face" style="margin-right: 4px;">💾</span>
+          <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">💾</span>
           <span>Save Preferences</span>
         </button>
       </div>
@@ -591,7 +591,7 @@
     <div class="modal-box" style="max-width: 540px;">
       <div class="modal-header">
         <div class="modal-title" id="provider-edit-title">Edit Search Provider</div>
-        <button class="btn btn-icon" onclick="closeProviderEditModal()" title="Close" aria-label="Close provider editor dialog"><span class="emoji-face">✖️</span></button>
+        <button class="btn btn-icon" onclick="closeProviderEditModal()" title="Close" aria-label="Close provider editor dialog"><span class="emoji-face" aria-hidden="true">✖️</span></button>
       </div>
       <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
         <div class="form-group">
@@ -663,7 +663,7 @@
             <input type="checkbox" id="ped-enabled" checked> Enable this provider
           </label>
           <button class="btn" style="display: inline-flex; align-items: center; gap: 4px;" onclick="testCurrentProviderEdit()" aria-label="Test provider connection and query">
-            <span class="emoji-face" style="margin-right: 3px;">⚡</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">⚡</span>
             <span>Test Connection</span>
           </button>
         </div>
@@ -672,7 +672,7 @@
       <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
         <button class="btn" onclick="closeProviderEditModal()">Cancel</button>
         <button class="btn btn-primary" onclick="saveProviderEdit()">
-          <span class="emoji-face" style="margin-right: 4px;">✔️</span>
+          <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">✔️</span>
           <span>Apply Provider</span>
         </button>
       </div>
@@ -684,11 +684,11 @@
     <div class="modal-box" style="max-width: 620px; max-height: 80vh; display: flex; flex-direction: column;">
       <div class="modal-header">
         <div class="modal-title" id="browser-modal-title">Select File or Folder</div>
-        <button class="btn btn-icon" onclick="closeFileBrowser()" title="Close" aria-label="Close file browser"><span class="emoji-face">✖️</span></button>
+        <button class="btn btn-icon" onclick="closeFileBrowser()" title="Close" aria-label="Close file browser"><span class="emoji-face" aria-hidden="true">✖️</span></button>
       </div>
       <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 10px;">
         <button class="btn" style="display: inline-flex; align-items: center; gap: 3px;" onclick="browserNavigateParent()" title="Go up to parent directory" aria-label="Navigate up to parent directory">
-          <span class="emoji-face" style="margin-right: 3px;">⬆️</span>
+          <span class="emoji-face" aria-hidden="true" style="margin-right: 3px;">⬆️</span>
           <span>Up</span>
         </button>
         <input type="text" id="browser-current-path" class="input-text" style="flex: 1; font-family: monospace; font-size: 11.5px;" readonly aria-label="Current directory path">
@@ -700,7 +700,7 @@
         <div style="display: flex; gap: 8px;">
           <button class="btn" onclick="closeFileBrowser()">Cancel</button>
           <button class="btn btn-primary" id="btn-browser-select" onclick="confirmFileBrowserSelection()">
-            <span class="emoji-face" style="margin-right: 4px;">✔️</span>
+            <span class="emoji-face" aria-hidden="true" style="margin-right: 4px;">✔️</span>
             <span>Select Current</span>
           </button>
         </div>
@@ -711,7 +711,7 @@
   <!-- Drag and Drop Overlay -->
   <div id="drag-drop-overlay" class="drag-drop-overlay">
     <div class="drag-drop-box">
-      <span class="emoji-face" style="font-size: 48px; margin-bottom: 8px;">📥</span>
+      <span class="emoji-face" aria-hidden="true" style="font-size: 48px; margin-bottom: 8px;">📥</span>
       <div style="font-size: 16px; font-weight: 600;">Drop file or link to add transfer</div>
       <div style="font-size: 13px; color: var(--adw-dim-label);">Supports .torrent files, magnet links, and web URLs</div>
     </div>
